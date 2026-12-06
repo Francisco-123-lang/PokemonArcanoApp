@@ -74,27 +74,20 @@ fun PantallaLogin() {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Column(
-                        modifier = Modifier.weight(2.5f),
+                        modifier = Modifier.weight(2.2f),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.SpaceEvenly
 
                     ) {
                         Image(
-                            modifier = Modifier.weight(0.4f),
-                            painter = painterResource(id = R.drawable.logo_pokemon),
+                            modifier = Modifier.weight(1.9f),
+                            painter = painterResource(id = R.drawable.pokemon_logo),
                             contentDescription = "logo pokemon arcano",
                             contentScale = ContentScale.Fit,
                         )
-
-                        Image(
-                            modifier = Modifier.weight(0.5f),
-                            painter = painterResource(id = R.drawable.pokemon_arcano),
-                            contentDescription = "titulo pokemon arcano",
-                            contentScale = ContentScale.Fit
-                        )
                         Text(
                             modifier = Modifier
-                                .weight(0.2f),
+                                .weight(0.4f),
                             text = "¡Bienvenido, Entrenador!",
                             color = Color.Cyan,
                             fontSize = 25.sp,
