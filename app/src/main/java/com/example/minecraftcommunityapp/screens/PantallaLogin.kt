@@ -18,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -151,7 +152,7 @@ fun BotonTexto(text: String, color: Color) {
     ) {
         Text(
             text = text,
-            fontSize = 25.sp
+            fontSize = 25.sp,
         )
     }
 }
@@ -168,12 +169,13 @@ fun FieldTexto(value: String, onValueChange: (String) -> Unit) {
             Row(
                 Modifier
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(15.dp))
-                    .border(width = 4.dp, color = Color.Gray)
+                    .clip(RoundedCornerShape(10.dp))
+                    .border(width = 3.dp, color = Color.Gray)
                     .background(Color.DarkGray)
                     .padding(10.dp, 0.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+                verticalAlignment = Alignment.CenterVertically,
+
+                ) {
                 innerTextField()
             }
         }
