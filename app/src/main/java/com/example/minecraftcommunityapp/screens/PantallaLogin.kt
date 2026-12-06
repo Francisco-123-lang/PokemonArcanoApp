@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Button
@@ -29,10 +30,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.minecraftcommunityapp.R
 
+@Preview
 @Composable
 fun PantallaLogin() {
     var text by remember { mutableStateOf("") }
@@ -52,11 +55,9 @@ fun PantallaLogin() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(10.dp, 0.dp)
-
                     .graphicsLayer(
                         alpha = 0.7f
-                    )
-                    .clip(RoundedCornerShape(15.dp)),
+                    ),
                 painter = painterResource(R.drawable.fondo_negro),
                 contentDescription = "Fondo negro",
                 contentScale = ContentScale.Crop
@@ -73,51 +74,54 @@ fun PantallaLogin() {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Column(
-                        modifier = Modifier.weight(2f),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier.weight(2.5f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.SpaceEvenly
 
                     ) {
                         Image(
-                            modifier = Modifier.weight(1.5f),
+                            modifier = Modifier.weight(0.4f),
                             painter = painterResource(id = R.drawable.logo_pokemon),
                             contentDescription = "logo pokemon arcano",
                             contentScale = ContentScale.Fit,
-                            )
+                        )
 
                         Image(
-                            modifier = Modifier.weight(3.5f),
+                            modifier = Modifier.weight(0.5f),
                             painter = painterResource(id = R.drawable.pokemon_arcano),
                             contentDescription = "titulo pokemon arcano",
-                            contentScale = ContentScale.Inside
+                            contentScale = ContentScale.Fit
+                        )
+                        Text(
+                            modifier = Modifier
+                                .weight(0.2f),
+                            text = "¡Bienvenido, Entrenador!",
+                            color = Color.Cyan,
+                            fontSize = 25.sp,
                         )
                     }
+
                     Column(
                         modifier = Modifier
-                            .weight(2f),
+                            .weight(1.8f),
                         verticalArrangement = Arrangement.SpaceEvenly,
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-
-                        Text(
-                            text = "¡Bienvenido, Entrenador!",
-                            color = Color.Cyan,
-                            fontSize = 25.sp
-                        )
-
                         FieldTexto(value= text, onValueChange = {text = it})
 
-                        FieldTexto(value= text2, onValueChange = {text = it})
+                        FieldTexto(value= text2, onValueChange = {text2 = it})
                     }
 
                     Column(
                         modifier = Modifier
-                            .weight(1f),
-                        verticalArrangement = Arrangement.SpaceAround,
+                            .weight(1.2f),
+                        verticalArrangement = Arrangement.SpaceEvenly,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Row(
+                            modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween)
+                            horizontalArrangement = Arrangement.SpaceEvenly)
                         {
                             BotonTexto("Aceptar", color = Color.Blue)
 
@@ -166,21 +170,19 @@ fun FieldTexto(value: String, onValueChange: (String) -> Unit) {
         value,
         onValueChange,
         singleLine = true,
+        modifier = Modifier.size(200.dp, 40.dp),
         decorationBox = { innerTextField ->
             Row(
                 Modifier
-                    .fillMaxWidth(0.5f)
-                    .fillMaxHeight(0.10f)
+                    .fillMaxHeight()
                     .clip(RoundedCornerShape(15.dp))
                     .border(width = 4.dp, color = Color.Gray)
                     .background(Color.DarkGray)
                     .padding(10.dp, 0.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                innerTextField()  // Aquí va el contenido editable
+                innerTextField()
             }
         }
-
-
     )
 }
