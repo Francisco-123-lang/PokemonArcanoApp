@@ -38,8 +38,8 @@ import com.example.minecraftcommunityapp.R
 @Preview
 @Composable
 fun PantallaLogin() {
-    var text by remember { mutableStateOf("") }
-    var text2 by remember { mutableStateOf("") }
+    var usuario by remember { mutableStateOf("") }
+    var clave by remember { mutableStateOf("") }
 
     Scaffold(
         content = { paddingValues ->
@@ -54,10 +54,11 @@ fun PantallaLogin() {
             Image(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(10.dp, 0.dp)
+                    .padding(15.dp, 15.dp)
                     .graphicsLayer(
                         alpha = 0.7f
-                    ),
+                    )
+                    .clip(RoundedCornerShape(15.dp)),
                 painter = painterResource(R.drawable.fondo_negro),
                 contentDescription = "Fondo negro",
                 contentScale = ContentScale.Crop
@@ -100,9 +101,9 @@ fun PantallaLogin() {
                         verticalArrangement = Arrangement.SpaceEvenly,
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        FieldTexto(value= text, onValueChange = {text = it})
+                        FieldTexto(value= usuario, onValueChange = {usuario = it})
 
-                        FieldTexto(value= text2, onValueChange = {text2 = it})
+                        FieldTexto(value= clave, onValueChange = {clave = it})
                     }
 
                     Column(
