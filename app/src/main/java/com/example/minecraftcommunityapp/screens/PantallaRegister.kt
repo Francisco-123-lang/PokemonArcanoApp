@@ -2,13 +2,13 @@ package com.example.minecraftcommunityapp.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +23,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.minecraftcommunityapp.R
 
 @Preview
@@ -53,39 +54,65 @@ fun PantallaRegister() {
                 contentDescription = "fondo negro",
                 contentScale = ContentScale.Crop,
             )
-            Box(
+            Column(
                 modifier = Modifier
                     .padding(paddingValues)
                     .fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
 
-                Column(
-                    verticalArrangement = Arrangement.SpaceEvenly,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+            ) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .weight(0.9f),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.SpaceEvenly,
+
+                        ) {
                         Image(
                             painter = painterResource(R.drawable.pokemon_logo),
                             contentDescription = "Logo de Pokemon",
-                            contentScale = ContentScale.Inside,
+                            contentScale = ContentScale.Fit,
+                        )
+
+                        Text(
+                            text = "¡Regístrate!",
+                            color = Color.Cyan,
+                            fontSize = 25.sp
                         )
                     }
 
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .weight(0.9f),
+                            .weight(1.2f),
                         verticalArrangement = Arrangement.SpaceEvenly,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                    FieldTexto(usuarioNuevo, onValueChange = { usuarioNuevo = it })
+
+                        Text(
+                            text = "Nombre de usuario",
+                            color = Color.White,
+                            fontSize = 21.sp
+                        )
+
+                        FieldTexto(usuarioNuevo, onValueChange = { usuarioNuevo = it })
+
+                        Text(
+                            text = "Contraseña",
+                            color = Color.White,
+                            fontSize = 21.sp
+                        )
+
                         FieldTexto(claveNueva, onValueChange = { claveNueva = it })
+
+                        Text(
+                            text = "Repite la contraseña",
+                            color = Color.White,
+                            fontSize = 21.sp
+                        )
+
                         FieldTexto(repetirClave, onValueChange = { repetirClave = it })
                     }
 
@@ -98,9 +125,8 @@ fun PantallaRegister() {
                         BotonTexto("Aceptar", Color.Blue)
                         BotonTexto("Limpiar", Color.Red)
                     }
-                }
-            }
 
+            }
         }
     )
 }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -64,71 +63,69 @@ fun PantallaLogin() {
                 contentScale = ContentScale.Crop
             )
 
-            Box(
+            Column(
                 modifier = Modifier
                     .padding(paddingValues)
                     .fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ){
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+
+            ) {
                 Column(
-                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier.weight(2.2f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly
+
+                ) {
+                    Image(
+                        modifier = Modifier.weight(1.9f),
+                        painter = painterResource(id = R.drawable.pokemon_logo),
+                        contentDescription = "logo pokemon arcano",
+                        contentScale = ContentScale.Fit,
+                    )
+                    Text(
+                        modifier = Modifier
+                            .weight(0.4f),
+                        text = "¡Bienvenido, Entrenador!",
+                        color = Color.Cyan,
+                        fontSize = 25.sp,
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1.8f),
+                    verticalArrangement = Arrangement.SpaceEvenly,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    FieldTexto(value = usuario, onValueChange = { usuario = it })
+
+                    FieldTexto(value = clave, onValueChange = { clave = it })
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1.2f),
+                    verticalArrangement = Arrangement.SpaceEvenly,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Column(
-                        modifier = Modifier.weight(2.2f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.SpaceEvenly
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    )
+                    {
+                        BotonTexto("Aceptar", color = Color.Blue)
 
-                    ) {
-                        Image(
-                            modifier = Modifier.weight(1.9f),
-                            painter = painterResource(id = R.drawable.pokemon_logo),
-                            contentDescription = "logo pokemon arcano",
-                            contentScale = ContentScale.Fit,
-                        )
-                        Text(
-                            modifier = Modifier
-                                .weight(0.4f),
-                            text = "¡Bienvenido, Entrenador!",
-                            color = Color.Cyan,
-                            fontSize = 25.sp,
-                        )
+                        BotonTexto("Limpiar", color = Color.Red)
+
                     }
 
-                    Column(
-                        modifier = Modifier
-                            .weight(1.8f),
-                        verticalArrangement = Arrangement.SpaceEvenly,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        FieldTexto(value= usuario, onValueChange = {usuario = it})
-
-                        FieldTexto(value= clave, onValueChange = {clave = it})
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .weight(1.2f),
-                        verticalArrangement = Arrangement.SpaceEvenly,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceEvenly)
-                        {
-                            BotonTexto("Aceptar", color = Color.Blue)
-
-                            BotonTexto("Limpiar", color = Color.Red)
-
-                        }
-
-                        Text(
-                            color = Color.Cyan,
-                            text = "¿No tienes cuenta? ¡Regístrate!",
-                            fontSize = 25.sp
-                        )
-                    }
+                    Text(
+                        color = Color.Cyan,
+                        text = "¿No tienes cuenta? ¡Regístrate!",
+                        fontSize = 25.sp
+                    )
                 }
             }
         }
@@ -165,19 +162,19 @@ fun FieldTexto(value: String, onValueChange: (String) -> Unit) {
         onValueChange,
         singleLine = true,
         modifier = Modifier.size(200.dp, 40.dp),
-        decorationBox = { innerTextField ->
+        decorationBox = { innerTextField  ->
             Row(
-                Modifier
+                modifier = Modifier
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(10.dp))
                     .border(width = 3.dp, color = Color.Gray)
                     .background(Color.DarkGray)
                     .padding(10.dp, 0.dp),
                 verticalAlignment = Alignment.CenterVertically,
-
-                ) {
+            ) {
                 innerTextField()
             }
         }
+
     )
 }
