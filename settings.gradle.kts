@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MinecraftCommunityApp"
+rootProject.name = "PokemonArcano"
 include(":app")
  

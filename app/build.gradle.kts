@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.minecraftcommunityapp"
+    namespace = "com.example.pokemonarcano"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.minecraftcommunityapp"
+        applicationId = "com.example.pokemonarcano"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
