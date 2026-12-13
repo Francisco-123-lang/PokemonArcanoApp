@@ -1,4 +1,4 @@
-package com.example.minecraftcommunityapp.ui.theme
+package com.example.pokemonarcano.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

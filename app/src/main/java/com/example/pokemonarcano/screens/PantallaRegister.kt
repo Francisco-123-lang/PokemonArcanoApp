@@ -1,4 +1,4 @@
-package com.example.minecraftcommunityapp.screens
+package com.example.pokemonarcano.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

@@ -1,4 +1,4 @@
-package com.example.minecraftcommunityapp
+package com.example.pokemonarcano
 
 import org.junit.Test
 
