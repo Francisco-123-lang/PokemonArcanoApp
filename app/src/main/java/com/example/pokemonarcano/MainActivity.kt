@@ -7,14 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.pokemonarcano.screens.PantallaLogin
-import com.example.pokemonarcano.ui.theme.MinecraftCommunityAppTheme
+import com.example.pokemonarcano.ui.theme.PokemonArcano
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MinecraftCommunityAppTheme {
+            PokemonArcano {
                 AppContent()
             }
         }
@@ -29,7 +29,7 @@ fun AppContent() {
 @Preview(showBackground = true)
 @Composable
 fun AppContentPreview() {
-    MinecraftCommunityAppTheme {
+    PokemonArcano {
         AppContent()
     }
 }
