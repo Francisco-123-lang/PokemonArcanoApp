@@ -58,7 +58,7 @@ fun PantallaLogin(navController: NavController) {
                     .graphicsLayer(
                         alpha = 0.7f
                     )
-                    .clip(RoundedCornerShape(15.dp)),
+                    .clip(RoundedCornerShape(25.dp)),
                 painter = painterResource(R.drawable.fondo_negro),
                 contentDescription = "Fondo negro",
                 contentScale = ContentScale.Crop

@@ -47,7 +47,7 @@ fun PantallaRegister() {
             Image(
                 modifier = Modifier
                     .padding(15.dp, 15.dp)
-                    .clip(RoundedCornerShape(15.dp))
+                    .clip(RoundedCornerShape(25.dp))
                     .fillMaxSize()
                     .graphicsLayer(alpha = 0.7f),
                 painter = painterResource(R.drawable.fondo_negro),
